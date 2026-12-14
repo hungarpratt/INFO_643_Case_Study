@@ -1,0 +1,20 @@
+project:
+  type: default
+  output-dir: docs          # GitHub Pages serves the site from this folder
+  resources:
+    - .nojekyll
+    - images/
+    - videos/
+
+format:
+  closeread-html:
+    css: styles.css
+    toc: false
+    lang: en
+    cr-style:
+      section-background-color: "#FFFFFF"
+      narrative-background-color-sidebar: "#FFFFFF"
+      narrative-background-color-overlay: "#FFFFFFF2"
+      narrative-text-color-overlay: "#111111"
+      narrative-text-color-sidebar: "#111111"
+      narrative-sidebar-width: "minmax(320px, 1fr)"

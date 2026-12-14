@@ -1,0 +1,621 @@
+/* ===== NYC Parks case study — site styles =====
+   Change the look of the whole page from these variables. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap");
+
+:root {
+  --ink: #111111;
+  --muted: #555555;
+  --accent: #2E7D32;      /* one NYC Parks green for small touches; set to #111111 for pure black & white */
+  --rule: #E2E2E2;
+  --prose-width: 1040px;  /* width of the text column — raise for narrower side margins */
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;   /* body text font */
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .cr-section .narrative strong.kicker {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.05; margin-top: 2.5rem; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; margin-top: 4rem; }
+h3 { font-size: 1.35rem; font-weight: 700; margin-top: 2.5rem; }
+
+/* Keep ordinary prose (outside scrolly sections) in a readable centred column */
+main.content > p,
+main.content > ul,
+main.content > ol,
+main.content > h1,
+main.content > h2,
+main.content > h3,
+main.content > blockquote,
+main.content > .cell,
+main.content > div:not(.cr-section):not(.tufte-banner):not(.wide) ,
+main.content > table {
+  max-width: var(--prose-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+main.content > .wide { max-width: 1240px; margin: 2rem auto; }
+
+.byline { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.02em; }
+.title-sub {
+  display: block;
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: -0.4rem;
+}
+.title-byline {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  margin-top: 0.9rem;
+  margin-bottom: 3.5rem;   /* space before the story begins */
+}
+.lede { font-size: 1.3rem; line-height: 1.5; }
+
+blockquote {
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th { text-align: left; border-bottom: 2px solid var(--ink); padding: 0.4rem 0.5rem; }
+td { border-bottom: 1px solid var(--rule); padding: 0.45rem 0.5rem; vertical-align: top; }
+
+/* Scrolly sections */
+.cr-section { margin: 3rem 0; }
+.cr-section .narrative { font-size: 1.05rem; line-height: 1.6; }
+.cr-section .sticky img { border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.step-label {
+  display: block; font-family: "Space Grotesk", sans-serif; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.3rem;
+}
+
+/* Things still to write or confirm — delete the span when done */
+.todo { background: #FFF3B0; padding: 0 0.25em; border-radius: 3px; font-size: 0.95em; }
+
+/* Video placeholder until the real clip is added */
+.video-placeholder {
+  width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+  border: 2px dashed #999; border-radius: 8px; color: var(--muted); text-align: center; padding: 1rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+.cr-section video { width: 100%; border-radius: 6px; }
+
+.prototype-embed { width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--rule); border-radius: 8px; }
+
+/* Fit tall images inside the screen instead of cropping them */
+.cr-section .sticky img {
+  max-height: 86vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+main.content > .wide img, .wide img { width: 100%; max-width: 1240px; }
+
+/* Full-screen opening: the animation sits flush with the top of the window */
+#quarto-content, main.content, #quarto-document-content { padding-top: 0 !important; margin-top: 0 !important; }
+main.content > .tufte-banner, #quarto-document-content > .tufte-banner {
+  width: 100vw; max-width: none;
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+}
+
+/* Slimmer outer page margins (keep a little breathing room on small screens) */
+#quarto-content, main.content { padding-left: 3vw !important; padding-right: 3vw !important; }
+
+/* Text column: let prose use the wider page area, capped at --prose-width and centred */
+#quarto-document-content section > :not(.cr-section):not(section) {
+  grid-column: page-start / page-end;
+  width: 100%;
+  max-width: var(--prose-width);
+  justify-self: center;
+}
+#quarto-document-content section > .wide { max-width: 1240px; }
+@media (max-width: 767px) {
+  #quarto-document-content section > :not(.cr-section):not(section) { grid-column: 1 / -1; padding-left: 14px; padding-right: 14px; }
+  #quarto-content, main.content { padding-left: 2vw !important; padding-right: 2vw !important; }
+}
+
+/* Centred title block */
+#quarto-document-content h1,
+.title-sub,
+.title-byline { text-align: center; }
+
+/* Problem intro: text on the left, website screenshot on the right */
+.problem-intro { display: flex; gap: 2.5rem; align-items: center; margin: 1rem 0 2rem; }
+.problem-intro .column p { margin: 0 0 1rem; } .problem-intro .column p:last-child { margin-bottom: 0; }
+.problem-intro img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+@media (max-width: 767px) {
+  .problem-intro { flex-direction: column; gap: 1.2rem; }
+  .problem-intro .column { width: 100% !important; }
+}
+.problem-intro .column:first-child { padding-right: 2.5rem; box-sizing: border-box; }
+@media (max-width: 767px) { .problem-intro .column:first-child { padding-right: 0; } }
+
+/* Scroll pacing in all scrolly sections: less distance between steps (Closeread default is 45svh above and below each step) */
+.cr-section .narrative-col .trigger { padding-block: 22svh !important; }
+.cr-section .narrative-col .trigger:first-child { padding-top: 8svh !important; }
+.cr-section { margin-top: 0.5rem; }
+
+/* Chaos section: pin images near the top of the screen so the site map lines up with the first step's text */
+@media (min-width: 576px) {
+  .chaos-section .sticky-col .sticky-col-stack .sticky { margin: 8svh auto auto auto; }
+}
+@media (min-width: 576px) {
+  /* each step's text arrives just below its image, then scrolls up beside it */
+  .chaos-section .narrative-col .trigger { padding-top: 4svh !important; padding-bottom: 26svh !important; }
+  .chaos-section .narrative-col .trigger:last-child { padding-bottom: 14svh !important; }
+  .chaos-section .narrative-col .trigger:first-child { padding-top: 8svh !important; }
+}
+
+/* Smaller tall close-ups in the chaos section */
+#cr-chaos-events img, #cr-chaos-kids img { max-height: 42vh; }
+
+/* A single line that closes a section: set large, like a pull quote */
+.pull-line {
+  display: block;
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-align: center;
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+  padding: 2rem 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Multi-paragraph scroll steps: normal paragraph spacing inside the step */
+.cr-section .narrative-col .trigger .narrative > p { margin-bottom: 0.9em; }
+.cr-section .narrative-col .trigger .narrative > p:last-child { margin-bottom: 0; }
+
+/* Listening: wider text column, affinity map pinned so its top meets "Step 1" and its bottom meets the end of the text */
+@media (min-width: 576px) {
+  .cr-section.listening-section { grid-template-columns: var(--listen-text, 1.25fr) 1fr; }
+  .listening-section .narrative-col .trigger { padding-top: 8svh !important; padding-bottom: 30svh !important; }
+  .listening-section .sticky-col .sticky-col-stack .sticky { margin: var(--listen-img-top, calc(8svh + 13px)) auto auto auto; }
+  .listening-section .sticky img { max-height: none; width: 100%; }
+}
+
+/* Listening is a single step: no need for a full-screen pinned area, so it ends right after its text */
+@media (min-width: 576px) {
+  .listening-section .narrative-col .trigger { padding-bottom: 3svh !important; }
+  .listening-section .sticky-col .sticky-col-stack { height: auto !important; position: relative !important; top: 0 !important; }
+  .cr-section.listening-section { margin-bottom: 0 !important; }
+  .cr-section.listening-section + .cr-section { margin-top: 0 !important; }
+}
+
+/* Problem steps: each step is a row, its image top-aligned with the step label and always visible */
+@media (min-width: 576px) {
+  .cr-section.paired-step { grid-template-columns: 1fr 1.6fr; margin-top: 0 !important; margin-bottom: 0 !important; }
+  .paired-step .narrative-col .trigger,
+  .paired-step .narrative-col .trigger:first-child,
+  .paired-step .narrative-col .trigger:last-child { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+  .paired-step .sticky-col .sticky-col-stack { height: auto !important; position: relative !important; top: 0 !important; }
+  .paired-step .sticky-col .sticky-col-stack .sticky { margin: calc(2rem + 13px) auto 2rem 0; opacity: 1 !important; }
+  .paired-step .sticky img { max-height: 52vh; width: auto; max-width: 100%; margin: 0; }
+}
+
+/* Two problem steps side by side: text | image | text | image */
+.duo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 2rem auto 2.5rem; align-items: start; }
+.duo-item { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; align-items: start; }
+.duo-item:last-child { grid-template-columns: 1fr 0.62fr; }
+.duo-text { font-size: 1.05rem; line-height: 1.6; padding-top: 0.15rem; }
+.duo-text p { margin: 0; }
+.duo-img img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.duo-img figure, .duo-img p { margin: 0; }
+@media (max-width: 900px) {
+  .duo-row { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 575px) {
+  .duo-item, .duo-item:last-child { grid-template-columns: 1fr; }
+  .duo-img img { max-height: 60vh; width: auto; max-width: 100%; }
+}
+
+/* Process intro: role paragraph on the left, process cycle on the right */
+.process-intro { display: flex; align-items: center; gap: 0; margin: 0.5rem 0 2rem; }
+.process-intro .column:first-child { padding-right: 2.5rem; box-sizing: border-box; }
+.process-intro .column p { margin: 0; }
+.process-intro img { width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .process-intro { flex-direction: column; }
+  .process-intro .column { width: 100% !important; padding-right: 0 !important; }
+  .process-intro img { max-width: 420px; margin: 1.2rem auto 0; display: block; }
+}
+
+/* Scrolly-section text uses the same body font as the rest of the page */
+.cr-section .narrative-col, .cr-section .narrative { font-family: "DM Sans", system-ui, sans-serif; }
+
+
+/* ===== One shared left edge and width for everything, including the scrolly sections ===== */
+:root { --edge: 9vw; }   /* side margins: raise for wider margins, lower for narrower */
+@media (min-width: 576px) {
+  #quarto-document-content section > :not(section) {
+    width: calc(100vw - 2 * var(--edge)) !important;
+    max-width: none !important;
+    justify-self: start !important;
+    margin-left: calc((100% - 100vw) / 2 + var(--edge)) !important;
+    margin-right: 0 !important;
+    transform: none !important;
+    box-sizing: border-box;
+  }
+  .cr-section .narrative-col .trigger { padding-inline: 0 !important; }
+  .cr-section .narrative-col .narrative { padding-left: 0 !important; padding-right: 1.5rem !important; }
+  .cr-section .sticky-col { padding: 0 !important; }
+}
+
+/* Problem: text and homepage screenshot share the same top and bottom (image height is matched by a small script) */
+div.columns.problem-intro { display: flex !important; align-items: flex-start; justify-content: space-between; gap: 2.5rem; margin-top: 0.5rem; margin-bottom: 2rem; }
+div.columns.problem-intro > .column:first-child { flex: 1 1 0; width: auto !important; padding-right: 0 !important; display: block; }
+div.columns.problem-intro > .column:last-child { flex: 0 0 auto; width: auto !important; display: block; }
+div.columns.problem-intro > .column:last-child p, div.columns.problem-intro > .column:last-child figure { margin: 0; }
+div.columns.problem-intro img { display: block; max-width: none; }
+@media (max-width: 767px) {
+  div.columns.problem-intro { flex-direction: column; }
+  div.columns.problem-intro > .column:last-child { width: 100% !important; }
+  div.columns.problem-intro img { width: 100% !important; height: auto !important; }
+}
+
+/* headings that carry the full-width grid class should still lay out as normal text */
+#quarto-document-content h2.page-columns, #quarto-document-content h3.page-columns { display: block !important; }
+
+/* Process intro: smaller cycle graphic, pushed to the right edge */
+div.columns.process-intro { display: flex !important; justify-content: space-between; align-items: center; }
+div.columns.process-intro > .column:first-child { flex: 0 0 58%; width: auto !important; }
+div.columns.process-intro > .column:last-child { flex: 0 0 auto; width: auto !important; display: flex; justify-content: flex-end; }
+div.columns.process-intro img { width: 300px !important; max-width: 100%; height: auto; }
+
+/* The eight process steps */
+.process-steps ol { list-style: none; counter-reset: pstep; margin: 0.4rem 0 2rem 2.2rem; padding: 0; }
+.process-steps li { counter-increment: pstep; position: relative; margin: 0.35rem 0; padding-left: 2.4rem; }
+.process-steps li::before { content: "(" counter(pstep) ")"; position: absolute; left: 0; color: var(--muted); }
+.step-word { color: var(--accent); font-weight: 600; }
+
+/* Problem: bigger homepage screenshot, top-aligned with the text */
+div.columns.problem-intro > .column:first-child { flex: 0 0 38% !important; }
+div.columns.problem-intro > .column:last-child { flex: 1 1 0 !important; }
+div.columns.problem-intro img { width: 100% !important; height: auto !important; }
+
+/* Process: text and list on the left, larger cycle beside them */
+div.columns.process-intro > .column:first-child { flex: 0 0 56% !important; }
+div.columns.process-intro > .column:last-child { flex: 1 1 0 !important; justify-content: center; }
+div.columns.process-intro img { width: 100% !important; max-width: 480px; }
+div.columns.process-intro .column > p + p, div.columns.process-intro .column > p { margin-bottom: 1rem; }
+.process-intro .process-steps ol { margin-bottom: 0; }
+@media (max-width: 767px) {
+  div.columns.problem-intro > .column, div.columns.process-intro > .column { flex: 1 1 auto !important; }
+  div.columns.process-intro img { max-width: 360px; margin: 1.5rem auto 0; }
+}
+
+/* Problem: slightly smaller screenshot so it sits closer to the height of the text */
+div.columns.problem-intro > .column:first-child { flex: 0 0 42% !important; }
+div.columns.problem-intro > .column:last-child { display: flex !important; justify-content: flex-end; }
+div.columns.problem-intro img { max-width: 530px !important; }
+
+/* Tighter spacing in the 1–8 process list */
+.process-steps li { margin: 0.1rem 0 !important; line-height: 1.45; }
+.process-steps ol { margin-top: 0.2rem !important; }
+.process-intro .column > p { margin-bottom: 0.8rem !important; }
+
+/* ===== Step 2 · Analyzing: compact static layout ===== */
+.analysis-step { margin: 2.5rem 0 1rem; }
+.analysis-step > p:first-child { margin-bottom: 0.6rem; }
+.sub-label {
+  display: block; font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); margin: 0.2rem 0 0.25rem;
+}
+.an-row { display: grid; grid-template-columns: 0.85fr 1.75fr; gap: 2.5rem; align-items: start; margin: 0 0 1.75rem; }
+.an-row .an-text p { margin: 0 0 0.8rem; }
+.an-row .an-text p:last-child { margin-bottom: 0; }
+.an-img p, .an-img figure { margin: 0; }
+.an-img img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; display: block; }
+.analysis-step .duo-row { margin: 0 0 1.5rem; gap: 2.5rem; }
+.analysis-step .duo-text { font-size: inherit; }
+.analysis-step .duo-img img { max-height: 340px; width: auto; max-width: 100%; }
+.analysis-step .pull-line { font-size: clamp(1.3rem, 2.4vw, 1.9rem); padding: 1.1rem 0; margin: 0.5rem auto 0; max-width: 820px; }
+@media (max-width: 767px) {
+  .an-row { grid-template-columns: 1fr; gap: 1rem; }
+}
+.analysis-step > p { margin: 0 0 0.8rem; }
+.analysis-step > p + .an-row, .analysis-step > p:last-of-type { margin-bottom: 1.4rem; }
+/* "Seeing double": short, wide image sits under its text, full width */
+.an-row.an-short { grid-template-columns: 1fr; gap: 0.7rem; }
+/* two images stacked in the right column of Step 2 */
+.an-img p + p { margin-top: 0.8rem !important; }
+
+/* Redundant categories + More is just more: stacked text, then Events | Programs | Kids images in one row */
+.trio-row { display: grid; grid-template-columns: 2.6fr 1fr 1fr 1fr; gap: 1.25rem; align-items: start; margin: 0 0 1.5rem; }
+.trio-text p { margin: 0 0 0.9rem; }
+.trio-text p:last-child { margin-bottom: 0; }
+.trio-img p, .trio-img figure { margin: 0; }
+.trio-img img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+@media (max-width: 900px) {
+  .trio-row { grid-template-columns: 1fr 1fr 1fr; }
+  .trio-text { grid-column: 1 / -1; }
+}
+/* Smaller Events / Programs / Kids images, sized so the row is about as tall as its text */
+.trio-row { grid-template-columns: 1fr 160px 160px 160px !important; margin-top: -0.5rem !important; }
+.trio-img img { max-height: 340px; width: 100% !important; object-fit: contain; object-position: top left; }
+@media (max-width: 900px) { .trio-row { grid-template-columns: 1fr 1fr 1fr !important; } }
+
+/* Step 2: Redundant navigation, the two-bar image full width at the top */
+.an-redundant { margin: 0 0 1.75rem; }
+.an-redundant p { margin: 0 0 0.7rem; }
+.an-redundant img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+
+/* Seeing double: text left, small two-bar image right */
+.an-redundant { display: grid; grid-template-columns: 0.85fr 1.75fr; gap: 2.5rem; align-items: center; }
+.an-redundant .an-text p { margin: 0; }
+@media (max-width: 767px) { .an-redundant { grid-template-columns: 1fr; gap: 0.8rem; } }
+
+/* Less space between the end of Step 2 and the start of Step 3 */
+.analysis-step { margin-bottom: 0 !important; }
+.analysis-step .trio-row { margin-bottom: 0 !important; }
+.analysis-step + .cr-section { margin-top: 0 !important; }
+.analysis-step + .cr-section .narrative-col .trigger:first-child { padding-top: 2.25rem !important; }
+
+/* Bolder green text: step labels and the step names in the 1–8 list */
+.step-label { font-weight: 700 !important; }
+.step-word { font-weight: 700 !important; }
+
+/* Static step (text beside a modest image, no scroll effects) — used for Step 3 */
+.step-static { margin: 2rem 0 0.5rem; }
+.step-static > p:first-child { margin-bottom: 0.5rem; }
+.ss-row { display: grid; grid-template-columns: 1fr 440px; gap: 2.5rem; align-items: start; }
+.ss-text p { margin: 0 0 0.75rem; }
+.ss-text p:last-child { margin-bottom: 0; }
+.ss-img p, .ss-img figure { margin: 0; }
+.ss-img img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.step-static + .cr-section { margin-top: 0 !important; }
+.step-static + .cr-section .narrative-col .trigger:first-child { padding-top: 2rem !important; }
+.analysis-step + .step-static { margin-top: 2.25rem; }
+@media (max-width: 767px) { .ss-row { grid-template-columns: 1fr; gap: 1rem; } }
+
+/* Step 4: smaller image beside the text */
+.ss-row.ss-small { grid-template-columns: 1fr 340px; }
+.step-static + .step-static { margin-top: 2.25rem; }
+
+/* Step 5: wider image for the redesigned navigation */
+.ss-row.ss-wide { grid-template-columns: 0.8fr 1.9fr; }
+.ss-text ul { margin: 0.2rem 0 0; padding-left: 1.3rem; }
+.ss-text li { margin: 0.2rem 0; }
+
+/* Step 6: text beside the lo-fi testing video */
+.ss-row.ss-video { grid-template-columns: 1fr 1.25fr; }
+.video-figure { margin: 0; }
+.video-figure video { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; background: #000; }
+.video-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+
+/* Step 7: lo-fi and medium-fidelity side by side under the text column's neighbour */
+.ss-row.ss-iterate { grid-template-columns: 1fr 1.2fr; }
+.ss-iterate .ss-img { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; row-gap: 0.3rem; }
+.ss-iterate .ss-img > p:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+.ss-iterate .ss-img > p:nth-of-type(2) { grid-column: 1; grid-row: 2; }
+.ss-iterate .ss-img > p:nth-of-type(3) { grid-column: 2; grid-row: 1; }
+.ss-iterate .ss-img > p:nth-of-type(4) { grid-column: 2; grid-row: 2; }
+.img-caption { display: block; font-size: 0.9rem; color: var(--muted); }
+
+/* Solution: text left, original/new homepage toggle right */
+.ss-row.solution-row { grid-template-columns: 1fr 1.15fr; align-items: start; }
+.solution-row .ss-text ol { margin-top: 0.75rem; }
+.solution-row:not(.sol-next) .ss-text ol { margin-top: 1.75rem; }
+.home-toggle .ht-pills { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.home-toggle .ht-pill {
+  font-family: "Space Grotesk", sans-serif; font-size: 0.9rem; font-weight: 600;
+  padding: 0.35rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--accent); background: #fff; color: var(--accent);
+  transition: background 0.15s, color 0.15s;
+}
+.home-toggle .ht-pill:hover { background: color-mix(in srgb, var(--accent) 10%, #fff); }
+.home-toggle .ht-pill.is-active { background: var(--accent); color: #fff; }
+.home-toggle .ht-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-toggle .ht-frame { display: grid; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; }
+.home-toggle .ht-shot { grid-area: 1 / 1; width: 100%; height: auto; display: block; opacity: 0; transition: opacity 0.25s; }
+.home-toggle .ht-shot.is-active { opacity: 1; }
+
+/* Toggle: centered pills, frame at ~70% of the column */
+.home-toggle { width: 70%; margin-inline: auto; }
+.home-toggle .ht-pills { justify-content: center; }
+
+/* Solution list: green lead phrase on its own line */
+.sol-head { display: block; }
+
+/* Solution: space between change rows; center shorter screenshots in the frame */
+.solution-row.sol-next { margin-top: 2rem; }
+.solution-row .ss-text ol { padding-left: 1.6rem; }
+.home-toggle .ht-frame { background: #fff; }
+.home-toggle .ht-shot { align-self: center; }
+
+/* Solution: nudge text down so its first line lines up with the top of the screenshot frame (below the pills) */
+.solution-row .ss-text { padding-top: 46px; }
+.solution-row.sol-next .ss-text { padding-top: 0; margin-top: -1.75rem; }
+@media (max-width: 767px) { .solution-row .ss-text, .solution-row.sol-next .ss-text { padding-top: 0; margin-top: 0; } }
+
+/* Solution item 4: a single image (no pills), so text and image both start at the row top */
+.solution-row.sol-plain .ss-text { margin-top: 0; padding-top: 0; }
+.solution-row.sol-plain .style-guide-img { margin-top: 40px !important; width: 70%; display: block; margin-inline: auto; border: 1px solid #ddd; border-radius: 6px; }
+
+/* ---------- The Conclusion ---------- */
+.ss-row.conclusion-row { grid-template-columns: 1fr 1.15fr; align-items: start; }
+.conclusion-row .sol-gap { margin-top: 1.75rem; }
+.conclusion-img { width: 70% !important; display: block; margin: 0.4rem auto 0 !important; border-radius: 6px; }
+.surprises, .conclusion-end { margin-top: 3rem; }
+.surprise-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+.surprise-card { background: #F3F9EC; border-top: 4px solid var(--accent); border-radius: 6px; padding: 1.25rem 1.25rem 0.5rem; }
+.surprise-card .sc-insight { display: block; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.3; color: var(--accent); margin-bottom: 0.6rem; }
+.surprise-card p { font-size: 0.98rem; }
+.conclusion-end p { max-width: 46rem; }
+/* Placeholder boxes for text Harley still needs to write; delete each one once filled */
+.todo-note { border: 2px dashed #F2B705; background: #FFF8E1; border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0.75rem 0; font-size: 0.95rem; }
+.todo-note p { margin: 0; }
+@media (max-width: 767px) { .surprise-cards { grid-template-columns: 1fr; } }
+
+/* Conclusion: deck links (no thumbnails) */
+.deck-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.25rem 0 0.5rem; }
+.deck-link { position: relative; display: block; padding: 0.85rem 2.4rem 0.85rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px; text-decoration: none !important; color: inherit; background: #fff; transition: background 0.15s, transform 0.15s; }
+.deck-link:hover { background: color-mix(in srgb, var(--accent) 8%, #fff); transform: translateY(-2px); }
+.deck-link .dl-kicker { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4A4A; }
+.deck-link .dl-title { display: block; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+.deck-link .dl-arrow { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); }
+/* Conclusion: Fig. 1 teaser of the three surprises */
+.teaser { width: 70%; margin: 0.4rem auto 0; }
+.teaser-list { list-style: none; margin: 0; padding: 1.1rem 1.25rem; background: #F3F9EC; border-radius: 8px; display: grid; gap: 1rem; }
+.teaser-list li { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 0.9rem; margin: 0; }
+.teaser-list img { width: 52px; height: 52px; display: block; border: none !important; box-shadow: none !important; background: none !important; padding: 0 !important; border-radius: 50% !important; }
+.teaser-list span { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: var(--accent); }
+.teaser figcaption { font-size: 0.88rem; color: #4A4A4A; margin-top: 0.5rem; }
+/* Conclusion: full surprises slide */
+.surprises-img { width: 100%; display: block; margin-top: 1rem; border-radius: 8px; }
+@media (max-width: 767px) { .deck-links { grid-template-columns: 1fr; } .teaser { width: 100%; } }
+
+/* Conclusion: Figure 1 tiles beside the delivery paragraph */
+.tiles-fig { margin: 0.2rem 0 0; }
+.tiles-fig img { width: 100%; display: block; border-radius: 8px; }
+.tiles-fig figcaption { font-size: 0.9rem; color: #4A4A4A; margin-top: 0.5rem; text-align: center; }
+/* Conclusion: professor feedback cards */
+.feedback { margin-top: 3rem; }
+.fb-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1rem; }
+.fb-card { margin: 0; border-radius: 8px; padding: 1.1rem 1.3rem 1.2rem; background: #fff; border: 1.5px solid var(--fb-color); border-top-width: 6px; }
+.fb-good { --fb-color: var(--accent); }
+.fb-grow { --fb-color: #F2B705; }
+.fb-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+.fb-icon { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--fb-color) 18%, #fff); color: var(--fb-ink); }
+.fb-good .fb-icon { --fb-ink: var(--accent); }
+.fb-grow .fb-icon { --fb-ink: #8A6400; }
+.fb-label { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.1rem; }
+.fb-good .fb-label { color: var(--accent); }
+.fb-grow .fb-label { color: #8A6400; }
+.fb-card blockquote { margin: 0; padding: 0; border: none; font-style: italic; font-size: 1rem; line-height: 1.6; color: #333; }
+@media (max-width: 767px) { .fb-cards { grid-template-columns: 1fr; } }
+
+/* Final Reflections: three paragraphs side by side */
+.reflect-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 0.5rem; }
+.reflect-col { padding-top: 0.25rem; }
+.reflect-col p { margin: 0; }
+.conclusion-end p { max-width: none; }
+@media (max-width: 767px) { .reflect-cols { grid-template-columns: 1fr; gap: 1.25rem; } }
+
+/* ================= Cosmetic pass: one type scale, one caption style ================= */
+/* Green subtitles (Step labels, Solution items, Conclusion subheads): one size, bold */
+.step-label,
+.step-word.sol-head,
+.conclusion-row .sol-head, .feedback .sol-head, .conclusion-end .sol-head {
+  font-family: "Space Grotesk", sans-serif !important;
+  font-size: 1.4rem !important; font-weight: 700 !important; line-height: 1.25;
+  text-transform: none !important; letter-spacing: -0.01em !important;
+  color: var(--accent); margin-bottom: 0.6rem;
+}
+.solution-row .ss-text li::marker { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--accent); }
+
+/* Figure captions: "Fig. N: …" under every image */
+.fig-cap { display: block; font-size: 0.88rem !important; line-height: 1.4; color: var(--muted); margin-top: 0.5rem !important; text-align: left !important; font-style: normal; }
+.fig-cap strong { color: var(--ink); font-weight: 700; }
+.ss-iterate .ss-img > p:nth-of-type(5) { grid-column: 1 / 3; grid-row: 3; }
+.trio-row .trio-cap { grid-column: 2 / -1; }
+.trio-row .trio-cap p { margin: 0; }
+.home-toggle figcaption.fig-cap { margin-top: 0.5rem; }
+/* Uniform left margin: lists start at the text edge */
+.process-steps ol { margin-left: 0 !important; }
+.process-steps li { padding-left: 2.1rem; }
+.ss-text ul { padding-left: 1.15rem; }
+/* Less space above Step 1 */
+@media (min-width: 576px) { .listening-section .narrative-col .trigger { padding-top: 1svh !important; } .listening-section .sticky-col .sticky-col-stack .sticky { margin-top: calc(1svh + 13px) !important; } }
+@media (min-width: 576px) { main .cr-section.listening-section .narrative-col .trigger { padding-top: 0 !important; } main .cr-section.listening-section .sticky-col .sticky-col-stack .sticky { margin-top: 13px !important; } }
+/* Fig. 15: keep the caption under the (centered, 70%) style guide image */
+.solution-row.sol-plain .ss-img > p { width: 70%; margin: 40px auto 0 !important; }
+.solution-row.sol-plain .ss-img > p .style-guide-img { width: 100% !important; margin-top: 0 !important; }
+
+/* Page title: larger than the opening Tufte quote (quote tops out at 4.4rem) */
+#quarto-document-content h1 { font-size: clamp(2.6rem, 6vw, 5.4rem) !important; line-height: 1.05; text-wrap: balance; }
+.title-sub { font-size: clamp(1.3rem, 2.4vw, 2.1rem) !important; margin-top: 0.9rem; }
+
+/* Intro: a centered, article-style opening column under the title */
+#quarto-document-content .intro-lede { max-width: 600px !important; width: auto !important; margin: 1.5rem auto 0 !important; }  /* short, centered under the title */
+.intro-lede p { margin: 0 0 1rem; }
+
+/* Figure captions: centered, italic, no bold (titles named inside a caption flip back to upright) */
+#quarto-document-content .fig-cap { text-align: center !important; font-style: italic !important; }
+#quarto-document-content .fig-cap strong { font-weight: 400 !important; color: inherit !important; }
+#quarto-document-content .fig-cap em { font-style: normal !important; }
+
+/* Tighter gap between The Problem and The Process */
+#quarto-document-content .problem-intro { margin-bottom: 0 !important; }
+#quarto-document-content section#the-process > h2 { margin-top: 2.25rem !important; }
+#quarto-document-content section#the-solution > h2 { margin-top: 29px !important; }
+#quarto-document-content section#the-conclusion > h2 { margin-top: 64px !important; }
+
+/* ===== Closing band: a full-width park-green footer with a Spring stripe on top (echoes the style guide) ===== */
+#quarto-document-content .case-end {
+  width: 100vw !important; max-width: none !important;
+  margin: 4.5rem 0 0 calc(50% - 50vw) !important; padding: 0 !important;
+  background: var(--accent); border-top: 8px solid #9CCC65; color: #fff;
+}
+.case-end .ce-inner { max-width: 900px; margin: 0 auto; padding: 3.25rem 1.5rem 3.5rem; text-align: center; }
+.case-end p { margin: 0; }
+.case-end .ce-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -0.01em; }
+.case-end .ce-by { margin-top: 0.5rem; font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+.case-end .ce-top { display: inline-block; margin-top: 1.5rem; padding: 0.45rem 1.2rem; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 999px; color: #fff !important; text-decoration: none !important; font-size: 0.9rem; font-weight: 600; transition: background 0.15s, color 0.15s; }
+.case-end .ce-top:hover { background: #fff; color: var(--accent) !important; }
+/* let the band sit flush with the bottom of the page */
+main.content, #quarto-content, #quarto-document-content { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+#quarto-content.page-rows-contents { grid-template-rows: [content-top] auto [content-bottom] 0 [page-bottom] !important; }
+
+/* The Problem: wider text column, larger screenshot right beside it (less dead space in between) */
+div.columns.problem-intro { gap: 2.25rem !important; align-items: flex-start !important; }
+div.columns.problem-intro > .column:first-child { flex: 0 0 47% !important; }
+div.columns.problem-intro > .column:last-child { flex: 1 1 0 !important; justify-content: flex-start !important; display: block !important; }
+div.columns.problem-intro img { max-width: none !important; width: 100% !important; }
+
+/* Consistency: Step 1 (Closeread narrative) uses the same body text size and spacing as the rest of the page */
+.cr-section.listening-section .narrative,
+.cr-section.listening-section .narrative p { font-size: 1.15rem !important; line-height: 1.65 !important; }
+#quarto-document-content .tiles-fig figcaption.fig-cap { color: var(--muted) !important; }
+#quarto-document-content .img-caption { font-size: 0.88rem !important; }
+#quarto-document-content .fb-card blockquote { font-size: 1.15rem !important; line-height: 1.65 !important; }
+/* Text links in the story use the page green, not browser blue */
+#quarto-document-content p a:not(.deck-link):not(.ce-top) { color: var(--accent) !important; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* Avoid a single word stranded on a paragraph's last line (browsers that support it) */
+#quarto-document-content p, #quarto-document-content li { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+/* Solution: a little more room above "1. Refreshed the home page." */
+.solution-row:not(.sol-next) .ss-text .sol-head { padding-top: 16px; }
+
+/* Solution: separate each change (text + its image) with a thin gray rule */
+#quarto-document-content .solution-row.sol-next { margin-top: 2.5rem !important; padding-top: 2.25rem; border-top: none; position: relative; }
+#quarto-document-content .solution-row.sol-next::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 1px; background: #D4D4D4; }
+#quarto-document-content .solution-row.sol-next .ss-text { margin-top: 0 !important; padding-top: 0 !important; }
+#quarto-document-content .solution-row.sol-plain .ss-img > p { margin-top: 0 !important; }
+
+/* Feedback: softer, open layout instead of heavy boxes */
+#quarto-document-content .fb-cards { gap: 3rem; }
+#quarto-document-content .fb-card { border: none !important; border-radius: 0; background: none; padding: 0 0 0 1.25rem; border-left: 2px solid color-mix(in srgb, var(--fb-color) 45%, #fff) !important; }
+#quarto-document-content .fb-head { margin-bottom: 0.5rem; gap: 0.5rem; }
+#quarto-document-content .fb-icon { width: 28px; height: 28px; }
+#quarto-document-content .fb-icon svg { width: 16px; height: 16px; }
+#quarto-document-content .fb-label { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+#quarto-document-content .fb-card blockquote { color: #444; }
+
+/* Solution: intro paragraph stands on its own, then a centered gray rule before item 1 */
+#quarto-document-content .solution-intro { max-width: 760px !important; }
+#quarto-document-content .solution-intro p { margin: 0; }
+#quarto-document-content .solution-row.sol-first { margin-top: 2.25rem !important; }
+/* "What could be improved" in the same green as "What worked well" */
+#quarto-document-content .fb-grow { --fb-color: var(--accent); }
+#quarto-document-content .fb-grow .fb-icon { --fb-ink: var(--accent); }
+#quarto-document-content .fb-grow .fb-label { color: var(--accent); }

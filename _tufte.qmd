@@ -1,0 +1,210 @@
+```{=html}
+<!-- ===== Tufte quote animation (settings are labeled inside) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+<style>
+  /* ---- EASY SETTINGS: colors, font & size ---- */
+  .tufte-banner {
+    --paper:  #FFFFFF;   /* background */
+    --ink:    #111111;   /* all text */
+    --font:   "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --height: 100svh;    /* full screen: nothing below shows until the reader scrolls */
+  }
+
+  .tufte-banner {
+    position: relative;
+    width: 100%;
+    height: var(--height);
+    min-height: 220px;
+    background: var(--paper);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    color: var(--ink);
+    box-sizing: border-box;
+    padding: 0 6vw;
+  }
+  .tufte-noise { position: absolute; inset: 0; pointer-events: none; }
+  .tufte-noise span {
+    position: absolute; top: 0; left: 0;
+    font-weight: 700; white-space: nowrap; line-height: 1;
+  }
+  .tufte-quote {
+    position: relative;
+    margin: 0;
+    max-width: 1100px;
+    text-align: center;
+    font-size: clamp(1.9rem, 4.6vw, 4.4rem);
+    font-weight: 500;          /* quieter than the page title */
+    color: #808080;            /* final gray; the animation starts it in black */
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .tufte-word  { display: inline-block; white-space: nowrap; }
+  .tufte-piece { display: inline-block; will-change: transform; }
+  .tufte-cite cite { font-style: italic; }
+  .tufte-cite {
+    position: relative;
+    margin-top: 0.8em;
+    font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+    font-weight: 400;
+    color: #999999;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tufte-scroll {
+    position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%);
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    opacity: 0;
+  }
+  .tufte-scroll span { font-size: 1.2rem; animation: tufte-bob 1.6s ease-in-out infinite; }
+  @keyframes tufte-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .tufte-scroll { opacity: 1; } .tufte-scroll span { animation: none; } }
+  .tufte-sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+
+<div class="tufte-banner" id="tufte-banner">
+  <p class="tufte-sr">"Clutter and confusion are failures of design, not attributes of information." Edward Tufte</p>
+  <div class="tufte-noise" aria-hidden="true"></div>
+  <p class="tufte-quote" aria-hidden="true"
+     data-text="“Clutter and confusion are failures of design, not attributes of information.”"></p>
+  <div class="tufte-cite" aria-hidden="true">— Edward Tufte, <cite>Envisioning Information</cite> (1990)</div>
+  <div class="tufte-scroll" aria-hidden="true">Scroll<span>↓</span></div>
+</div>
+
+<script>
+(function () {
+  /* ---- EASY SETTINGS: motion ---- */
+  const MOVE_SECONDS = 2.6;              // how long each chunk takes to travel home
+  const EASE         = "power2.inOut";   // try "sine.inOut" (softer) or "power3.inOut" (stronger)
+  const STAGGER      = 1.2;              // the sentence assembles as a left-to-right wave over this many seconds
+  const START_DELAY  = 0.3;              // how long the scattered state holds first
+  const QUOTE_START  = "#111111";  // quote color while it assembles
+  const QUOTE_END    = "#808080";  // quote color it fades to afterwards
+  const FADE_SECONDS = 1.4;        // how long the fade to gray takes
+  const DENSITY      = 0.9;   // how packed the opening clutter is (0 = none, 0.5 = airy, 1.2 = very dense)
+
+  const banner = document.getElementById("tufte-banner");
+  const quote  = banner.querySelector(".tufte-quote");
+  const cite   = banner.querySelector(".tufte-cite");
+  const noise  = banner.querySelector(".tufte-noise");
+  const scrollCue = banner.querySelector(".tufte-scroll");
+  const rand   = (a, b) => a + Math.random() * (b - a);
+  const pick   = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  // Split each word into chunks of 1–4 letters
+  quote.dataset.text.split(" ").forEach((word, i, all) => {
+    const w = document.createElement("span");
+    w.className = "tufte-word";
+    const letters = [...word];
+    while (letters.length) {
+      const p = document.createElement("span");
+      p.className = "tufte-piece";
+      p.textContent = letters.splice(0, 1 + Math.floor(Math.random() * 4)).join("");
+      w.appendChild(p);
+    }
+    quote.appendChild(w);
+    if (i < all.length - 1) quote.appendChild(document.createTextNode(" "));
+  });
+  const pieces = [...quote.querySelectorAll(".tufte-piece")];
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.gsap) return;
+  quote.style.visibility = "hidden";
+
+  // Extra fragments that add clutter, then fade away as the sentence forms
+  const baseSize = parseFloat(getComputedStyle(quote).fontSize);
+  const area = banner.getBoundingClientRect();
+  const decoyCount = Math.round(DENSITY * area.width * area.height / (baseSize * baseSize));
+  const decoys = Array.from({ length: decoyCount }, () => {
+    const d = document.createElement("span");
+    d.textContent = pick(pieces).textContent;
+    d.style.fontSize = (baseSize * rand(0.7, 3.2)) + "px";
+    noise.appendChild(d);
+    return d;
+  });
+
+  let tl;
+
+  // Busy, abstract state: chunks thrown across the frame, turned, resized, overlapping
+  function scatter() {
+    if (tl) tl.kill();
+    gsap.set(pieces, { clearProps: "transform,opacity" });
+    const box = banner.getBoundingClientRect();
+    pieces.forEach(p => {
+      const r = p.getBoundingClientRect();
+      p._from = {
+        x: rand(-r.width * 0.3, box.width - r.width * 0.7) - (r.left - box.left),
+        y: rand(-r.height * 0.3, box.height - r.height * 0.7) - (r.top - box.top),
+        rotation: pick([0, 90, -90, 180, rand(-30, 30)]),
+        scale: rand(1.0, 2.6)
+      };
+      gsap.set(p, { ...p._from, opacity: 1 });
+    });
+    // Spread the clutter over an even, jittered grid so it covers the whole frame
+    const cols = Math.ceil(Math.sqrt(decoys.length * box.width / box.height));
+    const rows = Math.ceil(decoys.length / cols);
+    const cw = box.width / cols, ch = box.height / rows;
+    gsap.utils.shuffle(decoys.slice()).forEach((d, i) => gsap.set(d, {
+      x: (d._x = (i % cols) * cw + rand(-0.6, 0.6) * cw - d.offsetWidth * 0.3),
+      y: Math.floor(i / cols) * ch + rand(-0.6, 0.6) * ch - d.offsetHeight * 0.3,
+      rotation: pick([0, 0, 90, -90, 180, rand(-25, 25)]),
+      opacity: rand(0.75, 1), scale: 1
+    }));
+    gsap.set(cite, { opacity: 0 });
+    gsap.set(scrollCue, { opacity: 0 });
+    gsap.set(quote, { color: QUOTE_START });
+  }
+
+  // Order out of clutter: one continuous move that builds gently and settles softly
+  function assemble(delay = 0) {
+    tl = gsap.timeline({ delay });
+    // Real chunks travel home in reading order, so the sentence forms left to right
+    tl.to(pieces, {
+      x: 0, y: 0, rotation: 0, scale: 1,
+      duration: MOVE_SECONDS, ease: EASE,
+      stagger: { amount: STAGGER }
+    }, 0);
+    // The clutter clears in the same left-to-right sweep, drifting and dissolving
+    const sweep = decoys.slice().sort((a, b) => a._x - b._x);
+    tl.to(sweep, {
+      opacity: 0, scale: 0.7, y: "+=20",
+      duration: MOVE_SECONDS * 0.75, ease: "power1.inOut",
+      stagger: { amount: STAGGER }
+    }, 0);
+    tl.to(cite, { opacity: 1, duration: 0.8 }, "-=0.4");
+    // Once the sentence has formed, it quietly fades from black to gray
+    tl.to(quote, { color: QUOTE_END, duration: FADE_SECONDS, ease: "sine.inOut" }, "+=0.3");
+    tl.to(scrollCue, { opacity: 0.7, duration: 0.6 }, "+=0.3");
+  }
+
+  function start() {
+    scatter();
+    quote.style.visibility = "visible";
+    assemble(START_DELAY);
+
+    // Replay: re-scatter once it scrolls away, re-assemble when the reader scrolls back up
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.create({
+        trigger: banner, start: "top bottom", end: "bottom top",
+        onLeave: () => scatter(),
+        onEnterBack: () => assemble(0.3)
+      });
+    }
+  }
+
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+<!-- ===== end Tufte quote animation ===== -->
+```

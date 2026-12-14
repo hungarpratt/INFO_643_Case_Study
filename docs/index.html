@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A Circuitous Walk in the Park — NYC Parks Navigation Redesign</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="index_files/libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
+<script src="index_files/libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
+<script src="index_files/libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
+<meta cr-debug-mode="false">
+<meta cr-remove-header-space="false">
+
+
+<link rel="stylesheet" href="_extensions/closeread/closeread.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+
+<main class="content column-page" id="quarto-document-content">
+      <!-- user-provided yaml closeread style options -->
+      <style>
+        :root {
+          --cr-narrative-background-color-sidebar: #FFFFFF;
+--cr-narrative-text-color-overlay: #111111;
+--cr-narrative-sidebar-width: minmax(320px, 1fr);
+--cr-section-background-color: #FFFFFF;
+--cr-narrative-text-color-sidebar: #111111;
+--cr-narrative-background-color-overlay: #FFFFFFF2;
+        }
+      </style>
+    
+
+
+
+
+<!-- ===== Tufte quote animation (settings are labeled inside) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+<style>
+  /* ---- EASY SETTINGS: colors, font & size ---- */
+  .tufte-banner {
+    --paper:  #FFFFFF;   /* background */
+    --ink:    #111111;   /* all text */
+    --font:   "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --height: 100svh;    /* full screen: nothing below shows until the reader scrolls */
+  }
+
+  .tufte-banner {
+    position: relative;
+    width: 100%;
+    height: var(--height);
+    min-height: 220px;
+    background: var(--paper);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    color: var(--ink);
+    box-sizing: border-box;
+    padding: 0 6vw;
+  }
+  .tufte-noise { position: absolute; inset: 0; pointer-events: none; }
+  .tufte-noise span {
+    position: absolute; top: 0; left: 0;
+    font-weight: 700; white-space: nowrap; line-height: 1;
+  }
+  .tufte-quote {
+    position: relative;
+    margin: 0;
+    max-width: 1100px;
+    text-align: center;
+    font-size: clamp(1.9rem, 4.6vw, 4.4rem);
+    font-weight: 500;          /* quieter than the page title */
+    color: #808080;            /* final gray; the animation starts it in black */
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .tufte-word  { display: inline-block; white-space: nowrap; }
+  .tufte-piece { display: inline-block; will-change: transform; }
+  .tufte-cite cite { font-style: italic; }
+  .tufte-cite {
+    position: relative;
+    margin-top: 0.8em;
+    font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+    font-weight: 400;
+    color: #999999;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tufte-scroll {
+    position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%);
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    opacity: 0;
+  }
+  .tufte-scroll span { font-size: 1.2rem; animation: tufte-bob 1.6s ease-in-out infinite; }
+  @keyframes tufte-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .tufte-scroll { opacity: 1; } .tufte-scroll span { animation: none; } }
+  .tufte-sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+
+<div class="tufte-banner" id="tufte-banner">
+  <p class="tufte-sr">"Clutter and confusion are failures of design, not attributes of information." Edward Tufte</p>
+  <div class="tufte-noise" aria-hidden="true"></div>
+  <p class="tufte-quote" aria-hidden="true" data-text="“Clutter and confusion are failures of design, not attributes of information.”"></p>
+  <div class="tufte-cite" aria-hidden="true">— Edward Tufte, <cite>Envisioning Information</cite> (1990)</div>
+  <div class="tufte-scroll" aria-hidden="true">Scroll<span>↓</span></div>
+</div>
+
+<script>
+(function () {
+  /* ---- EASY SETTINGS: motion ---- */
+  const MOVE_SECONDS = 2.6;              // how long each chunk takes to travel home
+  const EASE         = "power2.inOut";   // try "sine.inOut" (softer) or "power3.inOut" (stronger)
+  const STAGGER      = 1.2;              // the sentence assembles as a left-to-right wave over this many seconds
+  const START_DELAY  = 0.3;              // how long the scattered state holds first
+  const QUOTE_START  = "#111111";  // quote color while it assembles
+  const QUOTE_END    = "#808080";  // quote color it fades to afterwards
+  const FADE_SECONDS = 1.4;        // how long the fade to gray takes
+  const DENSITY      = 0.9;   // how packed the opening clutter is (0 = none, 0.5 = airy, 1.2 = very dense)
+
+  const banner = document.getElementById("tufte-banner");
+  const quote  = banner.querySelector(".tufte-quote");
+  const cite   = banner.querySelector(".tufte-cite");
+  const noise  = banner.querySelector(".tufte-noise");
+  const scrollCue = banner.querySelector(".tufte-scroll");
+  const rand   = (a, b) => a + Math.random() * (b - a);
+  const pick   = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  // Split each word into chunks of 1–4 letters
+  quote.dataset.text.split(" ").forEach((word, i, all) => {
+    const w = document.createElement("span");
+    w.className = "tufte-word";
+    const letters = [...word];
+    while (letters.length) {
+      const p = document.createElement("span");
+      p.className = "tufte-piece";
+      p.textContent = letters.splice(0, 1 + Math.floor(Math.random() * 4)).join("");
+      w.appendChild(p);
+    }
+    quote.appendChild(w);
+    if (i < all.length - 1) quote.appendChild(document.createTextNode(" "));
+  });
+  const pieces = [...quote.querySelectorAll(".tufte-piece")];
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.gsap) return;
+  quote.style.visibility = "hidden";
+
+  // Extra fragments that add clutter, then fade away as the sentence forms
+  const baseSize = parseFloat(getComputedStyle(quote).fontSize);
+  const area = banner.getBoundingClientRect();
+  const decoyCount = Math.round(DENSITY * area.width * area.height / (baseSize * baseSize));
+  const decoys = Array.from({ length: decoyCount }, () => {
+    const d = document.createElement("span");
+    d.textContent = pick(pieces).textContent;
+    d.style.fontSize = (baseSize * rand(0.7, 3.2)) + "px";
+    noise.appendChild(d);
+    return d;
+  });
+
+  let tl;
+
+  // Busy, abstract state: chunks thrown across the frame, turned, resized, overlapping
+  function scatter() {
+    if (tl) tl.kill();
+    gsap.set(pieces, { clearProps: "transform,opacity" });
+    const box = banner.getBoundingClientRect();
+    pieces.forEach(p => {
+      const r = p.getBoundingClientRect();
+      p._from = {
+        x: rand(-r.width * 0.3, box.width - r.width * 0.7) - (r.left - box.left),
+        y: rand(-r.height * 0.3, box.height - r.height * 0.7) - (r.top - box.top),
+        rotation: pick([0, 90, -90, 180, rand(-30, 30)]),
+        scale: rand(1.0, 2.6)
+      };
+      gsap.set(p, { ...p._from, opacity: 1 });
+    });
+    // Spread the clutter over an even, jittered grid so it covers the whole frame
+    const cols = Math.ceil(Math.sqrt(decoys.length * box.width / box.height));
+    const rows = Math.ceil(decoys.length / cols);
+    const cw = box.width / cols, ch = box.height / rows;
+    gsap.utils.shuffle(decoys.slice()).forEach((d, i) => gsap.set(d, {
+      x: (d._x = (i % cols) * cw + rand(-0.6, 0.6) * cw - d.offsetWidth * 0.3),
+      y: Math.floor(i / cols) * ch + rand(-0.6, 0.6) * ch - d.offsetHeight * 0.3,
+      rotation: pick([0, 0, 90, -90, 180, rand(-25, 25)]),
+      opacity: rand(0.75, 1), scale: 1
+    }));
+    gsap.set(cite, { opacity: 0 });
+    gsap.set(scrollCue, { opacity: 0 });
+    gsap.set(quote, { color: QUOTE_START });
+  }
+
+  // Order out of clutter: one continuous move that builds gently and settles softly
+  function assemble(delay = 0) {
+    tl = gsap.timeline({ delay });
+    // Real chunks travel home in reading order, so the sentence forms left to right
+    tl.to(pieces, {
+      x: 0, y: 0, rotation: 0, scale: 1,
+      duration: MOVE_SECONDS, ease: EASE,
+      stagger: { amount: STAGGER }
+    }, 0);
+    // The clutter clears in the same left-to-right sweep, drifting and dissolving
+    const sweep = decoys.slice().sort((a, b) => a._x - b._x);
+    tl.to(sweep, {
+      opacity: 0, scale: 0.7, y: "+=20",
+      duration: MOVE_SECONDS * 0.75, ease: "power1.inOut",
+      stagger: { amount: STAGGER }
+    }, 0);
+    tl.to(cite, { opacity: 1, duration: 0.8 }, "-=0.4");
+    // Once the sentence has formed, it quietly fades from black to gray
+    tl.to(quote, { color: QUOTE_END, duration: FADE_SECONDS, ease: "sine.inOut" }, "+=0.3");
+    tl.to(scrollCue, { opacity: 0.7, duration: 0.6 }, "+=0.3");
+  }
+
+  function start() {
+    scatter();
+    quote.style.visibility = "visible";
+    assemble(START_DELAY);
+
+    // Replay: re-scatter once it scrolls away, re-assemble when the reader scrolls back up
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.create({
+        trigger: banner, start: "top bottom", end: "bottom top",
+        onLeave: () => scatter(),
+        onEnterBack: () => assemble(0.3)
+      });
+    }
+  }
+
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+<!-- ===== end Tufte quote animation ===== -->
+<section id="a-circuitous-walk-in-the-park" class="level1">
+<h1>A Circuitous Walk in the Park:</h1>
+<p><span class="title-sub">Redesigning the navigation of nycgovparks.org</span></p>
+<p><span class="title-byline">Harley Ungar · Pratt Institute, INFO 643 · December 2026</span></p>
+<div class="intro-lede">
+<p>This is the story of a website in need of some tough love.</p>
+<p>The NYC Parks website is how New Yorkers find free programs, public pools, permits, and green space across five boroughs. When its structure fails, people don’t just get frustrated; they miss out on public resources that belong to them.</p>
+<p>In the fall of 2026, I joined forces with four other students in Pratt’s INFO 643 class to take on a limited redesign of the NYC Parks &amp; Recreation website. Below, I trace our path from problem to process to solution, and close with some reflections.</p>
+</div>
+<section id="the-problem" class="level2 page-columns page-full">
+<h2 class="page-columns page-full anchored" data-anchor-id="the-problem">The Problem</h2>
+<div class="columns problem-intro">
+<div class="column" style="width:44%;">
+<p>What we found was a website trying to be every conceivable thing to every conceivable constituent. The home page was bursting at the seams with tiny images, mismatched typography, and an overall incoherent structure — in short, visual cacophony.</p>
+<p>Perhaps not surprisingly, the navigation was just as disjointed. Rather than being organized around what visitors wanted to do, it mirrored how the Parks Department itself is organized, giving each division its own door.</p>
+<p>Our challenge was to upgrade the site’s information architecture (how its content is grouped, labeled, and connected so people can find what they need) and its visual design, with the goal of significantly improving the user experience. That meant rebuilding the site around what visitors are actually looking for.</p>
+</div><div class="column" style="width:56%;">
+<p><img src="images/current-homepage.png" class="img-fluid" alt="The current NYC Parks home page: two stacked navigation bars, a row of small photo tiles, a news ticker and several competing call-to-action boxes."> <span class="fig-cap"><strong>Fig. 1:</strong> The nycgovparks.org website</span></p>
+</div>
+</div>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<div class="columns process-intro">
+<div class="column" style="width:55%;">
+<p>My role was <strong>UX Researcher &amp; Information Architect</strong>. I took part in every round of research, led the redesign of the navigation bar and its sub-sections, and built the clickable prototype we used for testing. The animating philosophy of our process was to continuously return to the user, generating ideas based on their comments and testing solutions to get their reactions.</p>
+<p>Our process incorporated the following concrete steps:</p>
+<div class="process-steps">
+<ol type="1">
+<li><span class="step-word">Listening:</span> conducting open-ended conversations with potential users</li>
+<li><span class="step-word">Analyzing:</span> critiquing the existing site based on what we heard</li>
+<li><span class="step-word">Empathizing:</span> understanding how users’ mental models compared to the existing site</li>
+<li><span class="step-word">Observing:</span> assessing how user behavior comported with our proposed information architecture</li>
+<li><span class="step-word">Building:</span> developing new navigation</li>
+<li><span class="step-word">Testing:</span> gauging how users reacted to our prototype</li>
+<li><span class="step-word">Iterating and retesting:</span> refining the prototype and returning to users to test the changes</li>
+</ol>
+</div>
+</div><div class="column" style="width:45%;">
+<p><img src="images/process-cycle.png" class="img-fluid" alt="Cycle diagram of the team's process: Listening, Analyzing, Creating and Iterating arranged in a loop around a circle split into Understanding users and Designing for users."> <span class="fig-cap"><strong>Fig. 2:</strong> Our team’s design process</span></p>
+</div>
+</div>
+<div class="cr-section listening-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-affinity">
+<div class="narrative">
+<p><span class="step-label">Step 1 · Listening</span> We started the whole process by talking to <strong>10 users</strong> (or, more precisely, potential users, as no one we met claimed to have used the site!). We asked open-ended questions about how they spend their recreational time and how they find information about things to do. We then directed them to the <a href="https://www.nycgovparks.org">nycgovparks.org</a> website and asked for their overall reactions.</p>
+<p>As a team, we captured each distinct observation from our 10 interviews on a (digital) sticky note, then grouped the notes by topic. The result was an affinity map, which shows at a glance which themes came up most often.</p>
+<p>No one singled out the navigation bar by name, but many of the comments described the same underlying problem: the site felt overwhelming and unstructured, and people couldn’t find things quickly. It soon became clear that the site lacked a coherent information architecture, and that the navigation bar was both a symptom of that problem and a cause of it.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-affinity" class="sticky">
+<p><img src="images/affinity-map.png" class="img-fluid" alt="Affinity map of interview notes grouped into six themes: how users find activities, search and navigation issues, homepage issues, suggested improvements, educator needs and dog-owner needs."> <span class="fig-cap"><strong>Fig. 3:</strong> Affinity map of findings from our 10 user interviews</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="analysis-step">
+<p><span class="step-label">Step 2 · Analyzing</span></p>
+<div class="an-redundant">
+<div class="an-text">
+<p><span class="sub-label">Seeing double</span> One of the first things that stood out was that there were two navigation bars, which felt unnecessary.</p>
+</div>
+<div class="an-img">
+<p><img src="images/chaos-zoom-nav-layers.png" class="img-fluid" alt="The original navigation: a gray utility bar (Search, Translate, Accessibility, Get email updates, Contact us, For Business, Jobs at Parks) stacked above nine primary tabs."> <span class="fig-cap"><strong>Fig. 4:</strong> The original site’s two stacked navigation bars</span></p>
+</div>
+</div>
+<div class="an-row">
+<div class="an-text">
+<p><span class="sub-label">Information overload</span> We noticed that there were quite a few redundant items in different sections of the navigation (represented by yellow dots on the image). We also noticed that there was a deluge of items under each section, which felt overwhelming.</p>
+</div>
+<div class="an-img">
+<p><img src="images/chaos-map-tabs.png" class="img-fluid" alt="The nine primary tabs of the original navigation (Parks, Facilities, Events, Programs, Kids, Permits, Trees, Get Involved, About), each with a long list of links; yellow dots mark items that appear in more than one tab."> <span class="fig-cap"><strong>Fig. 5:</strong> The original navigation’s nine tabs and their drop-down menus</span></p>
+</div>
+</div>
+<div class="trio-row">
+<div class="trio-text">
+<p><span class="sub-label">Redundant categories</span> <em>Events</em> and <em>Programs</em> sat side by side as separate tabs, though most visitors think of them as the same thing: something to do in a park.</p>
+<p><span class="sub-label">Unnecessary information</span> And <em>Kids</em> had a tab of its own, even though nearly every item in it already lived somewhere else on the site. We decided we could remove that entire navigation feature and put the subtopics under other sections.</p>
+</div>
+<div class="trio-img">
+<p><img src="images/chaos-zoom-events.png" class="img-fluid" alt="Close-up of the original Events menu: a long list of links, several marked with yellow dots."></p>
+</div>
+<div class="trio-img">
+<p><img src="images/chaos-zoom-programs.png" class="img-fluid" alt="Close-up of the original Programs menu: a long list of links, several marked with yellow dots."></p>
+</div>
+<div class="trio-img">
+<p><img src="images/chaos-zoom-kids.png" class="img-fluid" alt="Close-up of the Kids column; most items are marked with a yellow dot."></p>
+</div>
+<div class="trio-cap">
+<p><span class="fig-cap"><strong>Fig. 6:</strong> The original <em>Events</em>, <em>Programs</em> and <em>Kids</em> menus</span></p>
+</div>
+</div>
+</div>
+<div class="step-static">
+<p><span class="step-label">Step 3 · Empathizing</span></p>
+<div class="ss-row">
+<div class="ss-text">
+<p>Next, <strong>16 participants</strong> (including those doing the pilot) participated in a card sort, which allowed users to organize the site’s content (items in the “drop down” windows below each navigation item) into our proposed categories. This exercise revealed how people thought the site’s content <em>should</em> be organized.</p>
+<p>The card sort’s clearest finding was that the site’s current taxonomy doesn’t match how users think. Participants often placed items somewhere other than where the current site puts them, and three sections in particular blurred together: <em>Parks</em>, <em>Facilities</em>, and <em>About</em>. Beyond “find a park,” people weren’t sure what belonged under <em>Parks</em>. Also, beaches, basketball courts, dog runs, playgrounds, and recreation centers kept moving between <em>Parks</em> and <em>Facilities</em>. <em>Events</em> and <em>Programs</em> caused similar confusion: most participants couldn’t tell which cards belonged in which, and one explained the difference as programs being “long-term,” while events were one-time things.</p>
+</div>
+<div class="ss-img">
+<p><img src="images/method-card-sort.png" class="img-fluid" alt="A card sort in progress, and a summary table of agreement percentages by card."> <span class="fig-cap"><strong>Fig. 7:</strong> Our card sort and its results</span></p>
+</div>
+</div>
+</div>
+<div class="step-static">
+<p><span class="step-label">Step 4 · Observing</span></p>
+<div class="ss-row ss-small">
+<div class="ss-text">
+<p>After reviewing findings from the card sort, our team brainstormed a revised information architecture, which we then tested through a “tree test.” We asked 13 participants (including those conducting a pilot) to complete tasks in a text-only version of our menu. This allowed us to stress test our proposed information architecture without the distorting effects of any visual design.</p>
+<p>Finding events was among the easiest tasks, confirming that we should merge <em>Events</em> and <em>Programs</em> into <em>Things To Do</em>. But the test also showed that some items still lived in the wrong place: participants split between <em>Trees</em> and <em>Nature</em>, 5 of 6 looked under <em>Facilities</em> first for accessibility information, and permit tasks sent people bouncing between <em>Permits</em> and <em>Parks</em>. In response, we combined the first two into <em>Trees &amp; Nature</em>, added a direct “Accessible facilities” link, and gave <em>Permits</em> <span class="nowrap">clearer, task‑based sub‑links.</span></p>
+</div>
+<div class="ss-img">
+<p><img src="images/method-tree-test.png" class="img-fluid" alt="Tree test task list with correct answers, and a results table of success rates by task."> <span class="fig-cap"><strong>Fig. 8:</strong> Our tree test tasks and results</span></p>
+</div>
+</div>
+</div>
+<div class="step-static">
+<p><span class="step-label">Step 5 · Building</span></p>
+<div class="ss-row ss-wide">
+<div class="ss-text">
+<p>Based on our card sort and tree test, we refined the navigation. Key features of the new approach included the following:</p>
+<ul>
+<li>Changed the language from <em>Facilities</em> to <em>Sports &amp; Recreation</em></li>
+<li>Combined <em>Events</em> and <em>Programs</em> into <em>Things To Do</em></li>
+<li>Removed <em>Kids</em> from the navigation bar and moved its content to within <em>Things To Do</em></li>
+<li>Streamlined the secondary navigation items by minimizing the choices under each primary label</li>
+</ul>
+</div>
+<div class="ss-img">
+<p><img src="images/redesigned-navigation.png" class="img-fluid" alt="The redesigned navigation: a single bar with seven sections (Visit Parks, Sports &amp; Recreation, Things To Do, Trees &amp; Nature, Get Involved, Permits, About), each with a short list of links; the separate utility bar has been removed."> <span class="fig-cap"><strong>Fig. 9:</strong> The redesigned navigation</span></p>
+</div>
+</div>
+</div>
+<div class="step-static">
+<p><span class="step-label">Step 6 · Testing</span></p>
+<div class="ss-row ss-video">
+<div class="ss-text">
+<p>With a revised structure in hand, we built a clickable, low-fidelity prototype in Figma: grayscale wireframes with the new single navigation bar and its drop-down menus, and no visual design to distract from the structure. We then asked five users to complete two tasks: finding a dog run in Queens and finding a concert coming up soon.</p>
+<p>One big surprise came from a label we thought was settled. The card sort had told us <em>Facilities</em> was too vague, so we had renamed it <em>Sports &amp; Recreation</em>. But testers didn’t expect to find things like dog runs under a label about activities. One user explicitly recommended that we change the label [back to] <em>Facilities</em>.</p>
+</div>
+<div class="ss-img">
+<figure class="video-figure figure">
+  <video src="videos/lofi-facilities.mp4" poster="images/lofi-video-poster.jpg" controls="" playsinline="" preload="metadata"></video>
+  <figcaption class="fig-cap"><strong>Fig. 10:</strong> A user reflects on the <em>Sports &amp; Recreation</em> category during the lo-fi pilot</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="step-static">
+<p><span class="step-label">Step 7 · Iterating and retesting</span></p>
+<div class="ss-row ss-iterate">
+<div class="ss-text">
+<p>We folded our lo-fi findings into a medium-fidelity prototype, built in Figma from a shared style guide. We reverted <em>Sports &amp; Recreation</em> to <em>Facilities</em>, listed “Dog runs (dog parks)” under two menus, enlarged the navigation labels to 16px, and added a “Find … near you” shortcut to the top of key menus. When we put the revised prototype back in front of users, they found concerts, dog runs, and permits without guessing.</p>
+</div>
+<div class="ss-img">
+<p><img src="images/homepage-lofi.png" class="img-fluid" alt="Lo-fi wireframe of the redesigned home page, in grayscale with placeholder images."></p>
+<p><span class="img-caption">Lo-fi prototype</span></p>
+<p><img src="images/homepage-medfi.png" class="img-fluid" alt="Medium-fidelity design of the redesigned home page, in color with the Facilities label in the navigation bar."></p>
+<p><span class="img-caption">Medium-fidelity prototype</span></p>
+<p><span class="fig-cap"><strong>Fig. 11:</strong> The home page, from lo-fi to medium-fidelity prototype</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-solution" class="level2 page-columns page-full">
+<h2 class="page-columns page-full anchored" data-anchor-id="the-solution">The Solution</h2>
+<div class="solution-intro">
+<p>We arrived at our final prototype based on many conversations with, observations of, and reflections about the users of the site. While the solution incorporates many small enhancements, we leaned into four major changes:</p>
+</div>
+<div class="ss-row solution-row sol-next sol-first">
+<div class="ss-text">
+<p><span class="step-word sol-head">1. Refreshed the home page</span> We cleaned up the home page by minimizing highlighted features and adding a “Find Your Park” widget. This was a feature that was universally lauded by our users, who appreciated being able to zero in on their local park (or another of their choosing) right from the home page. They particularly praised the map and location-specific content that was rendered in this widget.</p>
+</div>
+<div class="ss-img">
+<div class="home-toggle">
+  <div class="ht-pills" role="tablist" aria-label="Compare home pages">
+    <button type="button" class="ht-pill is-active" role="tab" aria-selected="true" data-target="ht-original">Original homepage</button>
+    <button type="button" class="ht-pill" role="tab" aria-selected="false" data-target="ht-new">New homepage</button>
+  </div>
+  <div class="ht-frame">
+    <img id="ht-original" class="ht-shot is-active" src="images/homepage-current.png" alt="The original NYC Parks home page, with two navigation bars and many competing featured boxes.">
+    <img id="ht-new" class="ht-shot" src="images/homepage-medfi.png" alt="The redesigned home page, with one navigation bar, a Find Your Park widget and a row of featured events.">
+  </div>
+  <figcaption class="fig-cap"><strong>Fig. 12:</strong> The original and redesigned home pages</figcaption>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  var pill = e.target.closest('.home-toggle .ht-pill');
+  if (!pill) return;
+  var box = pill.closest('.home-toggle');
+  box.querySelectorAll('.ht-pill').forEach(function (p) {
+    var on = p === pill;
+    p.classList.toggle('is-active', on);
+    p.setAttribute('aria-selected', on ? 'true' : 'false');
+    box.querySelector('#' + p.dataset.target).classList.toggle('is-active', on);
+  });
+});
+</script>
+</div>
+</div>
+<div class="ss-row solution-row sol-next">
+<div class="ss-text">
+<p><span class="step-word sol-head">2. Overhauled the information architecture</span> We did two things on this front: streamlined the top navigation bar and refined the drop-downs below each navigation item. In the navigation bar, as discussed earlier, we combined <em>Events</em> and <em>Programs</em> into <em>Things To Do</em>; we removed <em>Kids</em>, and we reworked some of the nomenclature (<em>Parks</em> → <em>Visit Parks</em>, <em>Trees</em> → <em>Trees &amp; Nature</em>).</p>
+<p>We also cleaned up the drop-down menus, limiting the number of items included in each one, and converting the hodge-podge approach into cleaner, more conventional lists. For <em>Facilities</em> and <em>Things To Do</em>, we added a “Find … near you” option at the very top to allow users to jump right into local options.</p>
+</div>
+<div class="ss-img">
+<div class="home-toggle">
+  <div class="ht-pills" role="tablist" aria-label="Compare Facilities menus">
+    <button type="button" class="ht-pill is-active" role="tab" aria-selected="true" data-target="ht-fac-original">Original Facilities menu</button>
+    <button type="button" class="ht-pill" role="tab" aria-selected="false" data-target="ht-fac-new">New Facilities menu</button>
+  </div>
+  <div class="ht-frame">
+    <img id="ht-fac-original" class="ht-shot is-active" src="images/facilities-before.png" alt="The original Facilities drop-down: two columns of twelve underlined links, a Find a Facility selector and a separate permits section.">
+    <img id="ht-fac-new" class="ht-shot" src="images/facilities-after.png" alt="The redesigned Facilities drop-down: a Find a facility near you shortcut at the top, then a simple two-column list of popular facilities.">
+  </div>
+  <figcaption class="fig-cap"><strong>Fig. 13:</strong> The original and redesigned <em>Facilities</em> menus</figcaption>
+</div>
+</div>
+</div>
+<div class="ss-row solution-row sol-next">
+<div class="ss-text">
+<p><span class="step-word sol-head">3. Improved search functionality</span> Search came up in nearly every lo-fi test, and the main complaint was inconsistency: facility search asked for a <em>Borough</em>, while event search asked for a <em>Location</em>. Participants differed on how they wanted to search (zip code, park name, or borough then neighborhood), but agreed it should work the same way everywhere. They also wanted better filters, such as free versus paid, music genre, and indoor versus outdoor.</p>
+<p>In the final prototype, search is easier to find and more local. A <em>Search parks</em> field sits in the navigation bar on every page, the home page widget searches by park name, and the “Find … near you” shortcuts in <em>Facilities</em> and <em>Things To Do</em> search by zip code, borough or type. We also standardized search across the site, with similar fields everywhere, to lighten users’ cognitive load.</p>
+</div>
+<div class="ss-img">
+<div class="home-toggle">
+  <div class="ht-pills" role="tablist" aria-label="Compare concert search pages">
+    <button type="button" class="ht-pill is-active" role="tab" aria-selected="true" data-target="ht-search-original">Original concert search</button>
+    <button type="button" class="ht-pill" role="tab" aria-selected="false" data-target="ht-search-new">New concert search</button>
+  </div>
+  <div class="ht-frame">
+    <img id="ht-search-original" class="ht-shot is-active" src="images/concerts-search-before.png" alt="The original Concerts page: a large photo, a no-results message and a filter panel on the right with keyword, dates, time of day, a neighborhood drop-down and type checkboxes.">
+    <img id="ht-search-new" class="ht-shot" src="images/concerts-search-after.png" alt="The redesigned Concerts page: a filter panel on the left with keyword, location by park, borough or zip, category, date, music genre, price and setting, and age range, beside a list of matching concerts.">
+  </div>
+  <figcaption class="fig-cap"><strong>Fig. 14:</strong> The original and redesigned concert search</figcaption>
+</div>
+</div>
+</div>
+<div class="ss-row solution-row sol-next sol-plain">
+<div class="ss-text">
+<p><span class="step-word sol-head">4. Unified the site’s look and feel</span> We brought every screen under a single, well-considered style guide. A shared set of colors, type and components gives a site a consistent voice: users learn the visual language once and can rely on it everywhere, so they spend less effort decoding the page and more on finding what they came for. A style guide also helps the people building the site, since every designer works from the same playbook, decisions don’t have to be remade screen by screen, and the site can grow without drifting back into visual clutter.</p>
+</div>
+<div class="ss-img">
+<p><img src="images/style-guide.png" class="style-guide-img img-fluid" alt="Part of the style guide: four brand colors (Primary green, Primary Dark, Spring and Sunflower) with hex codes and usage notes, and a Search parks button shown in its default, hover and disabled states."> <span class="fig-cap"><strong>Fig. 15:</strong> An excerpt from our style guide</span></p>
+</div>
+</div>
+</section>
+<section id="the-conclusion" class="level2 page-columns page-full">
+<h2 class="page-columns page-full anchored" data-anchor-id="the-conclusion">In Conclusion</h2>
+<div class="ss-row conclusion-row">
+<div class="ss-text">
+<p><span class="step-word sol-head">Delivering the prototype</span></p>
+<p>At the end of the semester, our team presented the redesign to our professor and our INFO 643 classmates. We introduced the problems we found on the existing site, walked through our key design decisions, shared three key lessons we learned along the way (see Fig. 16 to the right), and closed with questions from the room.</p>
+<div class="deck-links">
+  <a class="deck-link" href="https://drive.google.com/file/d/1J8vU5ISMk4e1LanlEllZpuQcXDST1TEm/view?usp=drive_link" target="_blank" rel="noopener">
+    <span class="dl-kicker">Slide deck</span>
+    <span class="dl-title">Final prototype</span>
+    <span class="dl-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="deck-link" href="https://drive.google.com/file/d/197dHOUbcRC-QN0bvaIUN-5pdtO6AOT0a/view?usp=drive_link" target="_blank" rel="noopener">
+    <span class="dl-kicker">Slide deck</span>
+    <span class="dl-title">Final presentation</span>
+    <span class="dl-arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+</div>
+<div class="ss-img">
+<figure class="tiles-fig figure">
+  <img src="images/surprises-cards.png" alt="Three insight cards from the team's final presentation. 1, with a turn-back arrow icon: Sometimes you need to go backwards to move forwards. Example: we initially changed Facilities to Sports and Recreation, but this confused users, so we changed it back. 2, with a scales icon: You can't have it all; good design entails smart trade-offs. Example: we removed Kids from the navigation bar to free up space, and because it could comfortably live within Things To Do. 3, with a grid icon: Standardization isn't boring; it helps the user! Example: we employed a consistent search mechanism with similar fields across the site to lighten the cognitive overload." class="figure-img">
+  <figcaption class="fig-cap"><strong>Fig. 16:</strong> Key learnings from our redesign process</figcaption>
+</figure>
+</div>
+</div>
+<div class="feedback">
+<p><span class="step-word sol-head">Receiving feedback</span></p>
+<p>Professor Frosch’s feedback on our final presentation included the following:</p>
+<div class="fb-cards">
+  <figure class="fb-card fb-good figure">
+    <div class="fb-head">
+      <span class="fb-icon" aria-hidden="true">
+        <svg viewbox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
+      </span>
+      <span class="fb-label">What worked well</span>
+    </div>
+    <blockquote class="blockquote">One of my favorite aspects of your presentation was your discussion of what you learned and what surprised you throughout the semester. I loved the example of changing the “Facilities” label and then ultimately returning to it after listening to users. This demonstrates an incredibly important lesson in UX: just because we think something needs to change doesn’t necessarily mean it does! Sometimes good design requires us to challenge our own assumptions, acknowledge tradeoffs, and recognize what is already working.</blockquote>
+  </figure>
+  <figure class="fb-card fb-grow figure">
+    <div class="fb-head">
+      <span class="fb-icon" aria-hidden="true">
+        <svg viewbox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"></path><path d="M14 8h6v6"></path></svg>
+      </span>
+      <span class="fb-label">What could be improved</span>
+    </div>
+    <blockquote class="blockquote">I would have loved to see a little more research evidence supporting some of your design decisions, along with more explicit annotations highlighting the problems with the original website. Additionally, remember to briefly explain UX terminology when it is first introduced. John from marketing may not know what a low-fidelity prototype is!</blockquote>
+  </figure>
+</div>
+</div>
+<div class="conclusion-end">
+<p><span class="step-word sol-head">Final reflections</span></p>
+<p>Looking back, I learned along two dimensions: product and process.</p>
+<div class="reflect-cols">
+<div class="reflect-col">
+<p>On the product side, I sharpened the core research skills of interviewing users and testing designs with them. I also learned to work in Figma, to build a cohesive style guide, and to let user feedback shape each new iteration.</p>
+</div>
+<div class="reflect-col">
+<p>On the process side, I grew as a collaborator. Our team brought together different skills, personalities and levels of investment, and making that work took real effort. I still have work to do on this front, but I believe I emerged a better listener and a more persuasive advocate.</p>
+</div>
+<div class="reflect-col">
+<p>I also learned that design is never really finished. There are always tweaks and refinements that could be made, tested and iterated on. If we had more time, our team would bring the same structural and visual changes to the parts of the site we didn’t get to, and then step back for a holistic review of the whole.</p>
+</div>
+</div>
+</div>
+<footer class="case-end">
+  <div class="ce-inner">
+    <p class="ce-title">A Circuitous Walk in the Park</p>
+    <p class="ce-by">Harley Ungar · Pratt Institute, INFO 643 · December 2026</p>
+    <a class="ce-top" href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
