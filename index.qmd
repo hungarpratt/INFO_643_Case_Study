@@ -1,0 +1,420 @@
+---
+pagetitle: "A Circuitous Walk in the Park — NYC Parks Navigation Redesign"
+format: closeread-html
+---
+
+{{< include _tufte.qmd >}}
+
+# A Circuitous Walk in the Park:
+
+[Redesigning the navigation of nycgovparks.org]{.title-sub}
+
+[Harley Ungar · Pratt Institute, INFO 643 · December 2026]{.title-byline}
+
+::: {.intro-lede}
+This is the story of a website in need of some tough love.
+
+The NYC Parks website is how New Yorkers find free programs, public pools, permits, and green space across five boroughs. When its structure fails, people don't just get frustrated; they miss out on public resources that belong to them.
+
+In the fall of 2026, I joined forces with four other students in Pratt's INFO 643 class to take on a limited redesign of the NYC Parks & Recreation website. Below, I trace our path from problem to process to solution, and close with some reflections.
+:::
+
+## The Problem {.page-columns .page-full}
+
+:::: {.columns .problem-intro}
+
+::: {.column width="44%"}
+What we found was a website trying to be every conceivable thing to every conceivable constituent. The home page was bursting at the seams with tiny images, mismatched typography, and an overall incoherent structure — in short, visual cacophony.
+
+Perhaps not surprisingly, the navigation was just as disjointed. Rather than being organized around what visitors wanted to do, it mirrored how the Parks Department itself is organized, giving each division its own door.
+
+Our challenge was to upgrade the site's information architecture (how its content is grouped, labeled, and connected so people can find what they need) and its visual design, with the goal of significantly improving the user experience. That meant rebuilding the site around what visitors are actually looking for.
+:::
+
+::: {.column width="56%"}
+![](images/current-homepage.png){fig-alt="The current NYC Parks home page: two stacked navigation bars, a row of small photo tiles, a news ticker and several competing call-to-action boxes."}
+[**Fig. 1:** The nycgovparks.org website]{.fig-cap}
+:::
+
+::::
+
+## The Process
+
+:::: {.columns .process-intro}
+
+::: {.column width="55%"}
+My role was **UX Researcher & Information Architect**. I took part in every round of research, led the redesign of the navigation bar and its sub-sections, and built the clickable prototype we used for testing. The animating philosophy of our process was to continuously return to the user, generating ideas based on their comments and testing solutions to get their reactions.
+
+Our process incorporated the following concrete steps:
+
+::: {.process-steps}
+1. [Listening:]{.step-word} conducting open-ended conversations with potential users
+2. [Analyzing:]{.step-word} critiquing the existing site based on what we heard
+3. [Empathizing:]{.step-word} understanding how users' mental models compared to the existing site
+4. [Observing:]{.step-word} assessing how user behavior comported with our proposed information architecture
+5. [Building:]{.step-word} developing new navigation
+6. [Testing:]{.step-word} gauging how users reacted to our prototype
+7. [Iterating and retesting:]{.step-word} refining the prototype and returning to users to test the changes
+:::
+:::
+
+::: {.column width="45%"}
+![](images/process-cycle.png){fig-alt="Cycle diagram of the team's process: Listening, Analyzing, Creating and Iterating arranged in a loop around a circle split into Understanding users and Designing for users."}
+[**Fig. 2:** Our team's design process]{.fig-cap}
+:::
+
+::::
+
+
+
+:::{.cr-section .listening-section}
+
+:::{focus-on="cr-affinity"}
+[Step 1 · Listening]{.step-label}
+We started the whole process by talking to **10 users** (or, more precisely, potential users, as no one we met claimed to have used the site!). We asked open-ended questions about how they spend their recreational time and how they find information about things to do. We then directed them to the [nycgovparks.org](https://www.nycgovparks.org) website and asked for their overall reactions.
+
+As a team, we captured each distinct observation from our 10 interviews on a (digital) sticky note, then grouped the notes by topic. The result was an affinity map, which shows at a glance which themes came up most often.
+
+No one singled out the navigation bar by name, but many of the comments described the same underlying problem: the site felt overwhelming and unstructured, and people couldn't find things quickly. It soon became clear that the site lacked a coherent information architecture, and that the navigation bar was both a symptom of that problem and a cause of it.
+:::
+
+:::{#cr-affinity}
+![](images/affinity-map.png){fig-alt="Affinity map of interview notes grouped into six themes: how users find activities, search and navigation issues, homepage issues, suggested improvements, educator needs and dog-owner needs."}
+[**Fig. 3:** Affinity map of findings from our 10 user interviews]{.fig-cap}
+:::
+
+:::
+
+::::::: {.analysis-step}
+
+[Step 2 · Analyzing]{.step-label}
+
+:::: {.an-redundant}
+::: {.an-text}
+[Seeing double]{.sub-label}
+One of the first things that stood out was that there were two navigation bars, which felt unnecessary.
+:::
+::: {.an-img}
+![](images/chaos-zoom-nav-layers.png){fig-alt="The original navigation: a gray utility bar (Search, Translate, Accessibility, Get email updates, Contact us, For Business, Jobs at Parks) stacked above nine primary tabs."}
+[**Fig. 4:** The original site's two stacked navigation bars]{.fig-cap}
+:::
+::::
+
+:::: {.an-row}
+::: {.an-text}
+[Information overload]{.sub-label}
+We noticed that there were quite a few redundant items in different sections of the navigation (represented by yellow dots on the image). We also noticed that there was a deluge of items under each section, which felt overwhelming.
+:::
+::: {.an-img}
+![](images/chaos-map-tabs.png){fig-alt="The nine primary tabs of the original navigation (Parks, Facilities, Events, Programs, Kids, Permits, Trees, Get Involved, About), each with a long list of links; yellow dots mark items that appear in more than one tab."}
+[**Fig. 5:** The original navigation's nine tabs and their drop-down menus]{.fig-cap}
+:::
+::::
+
+:::: {.trio-row}
+::: {.trio-text}
+[Redundant categories]{.sub-label}
+*Events* and *Programs* sat side by side as separate tabs, though most visitors think of them as the same thing: something to do in a park.
+
+[Unnecessary information]{.sub-label}
+And *Kids* had a tab of its own, even though nearly every item in it already lived somewhere else on the site. We decided we could remove that entire navigation feature and put the subtopics under other sections.
+:::
+::: {.trio-img}
+![](images/chaos-zoom-events.png){fig-alt="Close-up of the original Events menu: a long list of links, several marked with yellow dots."}
+:::
+::: {.trio-img}
+![](images/chaos-zoom-programs.png){fig-alt="Close-up of the original Programs menu: a long list of links, several marked with yellow dots."}
+:::
+::: {.trio-img}
+![](images/chaos-zoom-kids.png){fig-alt="Close-up of the Kids column; most items are marked with a yellow dot."}
+:::
+::: {.trio-cap}
+[**Fig. 6:** The original *Events*, *Programs* and *Kids* menus]{.fig-cap}
+:::
+::::
+
+:::::::
+
+::: {.step-static}
+[Step 3 · Empathizing]{.step-label}
+
+:::: {.ss-row}
+::: {.ss-text}
+Next, **16 participants** (including those doing the pilot) participated in a card sort, which allowed users to organize the site's content (items in the "drop down" windows below each navigation item) into our proposed categories. This exercise revealed how people thought the site's content *should* be organized.
+
+The card sort's clearest finding was that the site's current taxonomy doesn't match how users think. Participants often placed items somewhere other than where the current site puts them, and three sections in particular blurred together: *Parks*, *Facilities*, and *About*. Beyond "find a park," people weren't sure what belonged under *Parks*. Also, beaches, basketball courts, dog runs, playgrounds, and recreation centers kept moving between *Parks* and *Facilities*. *Events* and *Programs* caused similar confusion: most participants couldn't tell which cards belonged in which, and one explained the difference as programs being "long-term," while events were one-time things.
+:::
+::: {.ss-img}
+![](images/method-card-sort.png){fig-alt="A card sort in progress, and a summary table of agreement percentages by card."}
+[**Fig. 7:** Our card sort and its results]{.fig-cap}
+:::
+::::
+:::
+
+::: {.step-static}
+[Step 4 · Observing]{.step-label}
+
+:::: {.ss-row .ss-small}
+::: {.ss-text}
+After reviewing findings from the card sort, our team brainstormed a revised information architecture, which we then tested through a "tree test." We asked 13 participants (including those conducting a pilot) to complete tasks in a text-only version of our menu. This allowed us to stress test our proposed information architecture without the distorting effects of any visual design.
+
+Finding events was among the easiest tasks, confirming that we should merge *Events* and *Programs* into *Things To Do*. But the test also showed that some items still lived in the wrong place: participants split between *Trees* and *Nature*, 5 of 6 looked under *Facilities* first for accessibility information, and permit tasks sent people bouncing between *Permits* and *Parks*. In response, we combined the first two into *Trees & Nature*, added a direct "Accessible facilities" link, and gave *Permits* [clearer, task‑based sub‑links.]{.nowrap}
+:::
+::: {.ss-img}
+![](images/method-tree-test.png){fig-alt="Tree test task list with correct answers, and a results table of success rates by task."}
+[**Fig. 8:** Our tree test tasks and results]{.fig-cap}
+:::
+::::
+:::
+
+::: {.step-static}
+[Step 5 · Building]{.step-label}
+
+:::: {.ss-row .ss-wide}
+::: {.ss-text}
+Based on our card sort and tree test, we refined the navigation. Key features of the new approach included the following:
+
+* Changed the language from *Facilities* to *Sports & Recreation*
+* Combined *Events* and *Programs* into *Things To Do*
+* Removed *Kids* from the navigation bar and moved its content to within *Things To Do*
+* Streamlined the secondary navigation items by minimizing the choices under each primary label
+:::
+::: {.ss-img}
+![](images/redesigned-navigation.png){fig-alt="The redesigned navigation: a single bar with seven sections (Visit Parks, Sports & Recreation, Things To Do, Trees & Nature, Get Involved, Permits, About), each with a short list of links; the separate utility bar has been removed."}
+[**Fig. 9:** The redesigned navigation]{.fig-cap}
+:::
+::::
+:::
+
+::: {.step-static}
+[Step 6 · Testing]{.step-label}
+
+:::: {.ss-row .ss-video}
+::: {.ss-text}
+With a revised structure in hand, we built a clickable, low-fidelity prototype in Figma: grayscale wireframes with the new single navigation bar and its drop-down menus, and no visual design to distract from the structure. We then asked five users to complete two tasks: finding a dog run in Queens and finding a concert coming up soon.
+
+One big surprise came from a label we thought was settled. The card sort had told us *Facilities* was too vague, so we had renamed it *Sports & Recreation*. But testers didn't expect to find things like dog runs under a label about activities. One user explicitly recommended that we change the label [back to] *Facilities*.
+
+:::
+::: {.ss-img}
+```{=html}
+<figure class="video-figure">
+  <video src="videos/lofi-facilities.mp4" poster="images/lofi-video-poster.jpg" controls playsinline preload="metadata"></video>
+  <figcaption class="fig-cap"><strong>Fig. 10:</strong> A user reflects on the <em>Sports &amp; Recreation</em> category during the lo-fi pilot</figcaption>
+</figure>
+```
+:::
+::::
+:::
+
+::: {.step-static}
+[Step 7 · Iterating and retesting]{.step-label}
+
+:::: {.ss-row .ss-iterate}
+::: {.ss-text}
+ We folded our lo-fi findings into a medium-fidelity prototype, built in Figma from a shared style guide. We reverted *Sports & Recreation* to *Facilities*, listed "Dog runs (dog parks)" under two menus, enlarged the navigation labels to 16px, and added a "Find … near you" shortcut to the top of key menus. When we put the revised prototype back in front of users, they found concerts, dog runs, and permits without guessing.
+:::
+::: {.ss-img}
+![](images/homepage-lofi.png){fig-alt="Lo-fi wireframe of the redesigned home page, in grayscale with placeholder images."}
+
+[Lo-fi prototype]{.img-caption}
+
+![](images/homepage-medfi.png){fig-alt="Medium-fidelity design of the redesigned home page, in color with the Facilities label in the navigation bar."}
+
+[Medium-fidelity prototype]{.img-caption}
+
+[**Fig. 11:** The home page, from lo-fi to medium-fidelity prototype]{.fig-cap}
+:::
+::::
+:::
+
+## The Solution {.page-columns .page-full}
+
+::: {.solution-intro}
+We arrived at our final prototype based on many conversations with, observations of, and reflections about the users of the site. While the solution incorporates many small enhancements, we leaned into four major changes:
+:::
+
+::: {.ss-row .solution-row .sol-next .sol-first}
+::: {.ss-text}
+[1. Refreshed the home page]{.step-word .sol-head}
+We cleaned up the home page by minimizing highlighted features and adding a "Find Your Park" widget. This was a feature that was universally lauded by our users, who appreciated being able to zero in on their local park (or another of their choosing) right from the home page. They particularly praised the map and location-specific content that was rendered in this widget.
+:::
+::: {.ss-img}
+```{=html}
+<div class="home-toggle">
+  <div class="ht-pills" role="tablist" aria-label="Compare home pages">
+    <button type="button" class="ht-pill is-active" role="tab" aria-selected="true" data-target="ht-original">Original homepage</button>
+    <button type="button" class="ht-pill" role="tab" aria-selected="false" data-target="ht-new">New homepage</button>
+  </div>
+  <div class="ht-frame">
+    <img id="ht-original" class="ht-shot is-active" src="images/homepage-current.png" alt="The original NYC Parks home page, with two navigation bars and many competing featured boxes.">
+    <img id="ht-new" class="ht-shot" src="images/homepage-medfi.png" alt="The redesigned home page, with one navigation bar, a Find Your Park widget and a row of featured events.">
+  </div>
+  <figcaption class="fig-cap"><strong>Fig. 12:</strong> The original and redesigned home pages</figcaption>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  var pill = e.target.closest('.home-toggle .ht-pill');
+  if (!pill) return;
+  var box = pill.closest('.home-toggle');
+  box.querySelectorAll('.ht-pill').forEach(function (p) {
+    var on = p === pill;
+    p.classList.toggle('is-active', on);
+    p.setAttribute('aria-selected', on ? 'true' : 'false');
+    box.querySelector('#' + p.dataset.target).classList.toggle('is-active', on);
+  });
+});
+</script>
+```
+:::
+:::
+
+::: {.ss-row .solution-row .sol-next}
+::: {.ss-text}
+[2. Overhauled the information architecture]{.step-word .sol-head}
+We did two things on this front: streamlined the top navigation bar and refined the drop-downs below each navigation item. In the navigation bar, as discussed earlier, we combined *Events* and *Programs* into *Things To Do*; we removed *Kids*, and we reworked some of the nomenclature (*Parks* → *Visit Parks*, *Trees* → *Trees & Nature*).
+
+We also cleaned up the drop-down menus, limiting the number of items included in each one, and converting the hodge-podge approach into cleaner, more conventional lists. For *Facilities* and *Things To Do*, we added a "Find … near you" option at the very top to allow users to jump right into local options.
+:::
+::: {.ss-img}
+```{=html}
+<div class="home-toggle">
+  <div class="ht-pills" role="tablist" aria-label="Compare Facilities menus">
+    <button type="button" class="ht-pill is-active" role="tab" aria-selected="true" data-target="ht-fac-original">Original Facilities menu</button>
+    <button type="button" class="ht-pill" role="tab" aria-selected="false" data-target="ht-fac-new">New Facilities menu</button>
+  </div>
+  <div class="ht-frame">
+    <img id="ht-fac-original" class="ht-shot is-active" src="images/facilities-before.png" alt="The original Facilities drop-down: two columns of twelve underlined links, a Find a Facility selector and a separate permits section.">
+    <img id="ht-fac-new" class="ht-shot" src="images/facilities-after.png" alt="The redesigned Facilities drop-down: a Find a facility near you shortcut at the top, then a simple two-column list of popular facilities.">
+  </div>
+  <figcaption class="fig-cap"><strong>Fig. 13:</strong> The original and redesigned <em>Facilities</em> menus</figcaption>
+</div>
+```
+:::
+:::
+
+::: {.ss-row .solution-row .sol-next}
+::: {.ss-text}
+[3. Improved search functionality]{.step-word .sol-head}
+Search came up in nearly every lo-fi test, and the main complaint was inconsistency: facility search asked for a *Borough*, while event search asked for a *Location*. Participants differed on how they wanted to search (zip code, park name, or borough then neighborhood), but agreed it should work the same way everywhere. They also wanted better filters, such as free versus paid, music genre, and indoor versus outdoor.
+
+In the final prototype, search is easier to find and more local. A *Search parks* field sits in the navigation bar on every page, the home page widget searches by park name, and the "Find … near you" shortcuts in *Facilities* and *Things To Do* search by zip code, borough or type. We also standardized search across the site, with similar fields everywhere, to lighten users' cognitive load.
+:::
+::: {.ss-img}
+```{=html}
+<div class="home-toggle">
+  <div class="ht-pills" role="tablist" aria-label="Compare concert search pages">
+    <button type="button" class="ht-pill is-active" role="tab" aria-selected="true" data-target="ht-search-original">Original concert search</button>
+    <button type="button" class="ht-pill" role="tab" aria-selected="false" data-target="ht-search-new">New concert search</button>
+  </div>
+  <div class="ht-frame">
+    <img id="ht-search-original" class="ht-shot is-active" src="images/concerts-search-before.png" alt="The original Concerts page: a large photo, a no-results message and a filter panel on the right with keyword, dates, time of day, a neighborhood drop-down and type checkboxes.">
+    <img id="ht-search-new" class="ht-shot" src="images/concerts-search-after.png" alt="The redesigned Concerts page: a filter panel on the left with keyword, location by park, borough or zip, category, date, music genre, price and setting, and age range, beside a list of matching concerts.">
+  </div>
+  <figcaption class="fig-cap"><strong>Fig. 14:</strong> The original and redesigned concert search</figcaption>
+</div>
+```
+:::
+:::
+
+::: {.ss-row .solution-row .sol-next .sol-plain}
+::: {.ss-text}
+[4. Unified the site's look and feel]{.step-word .sol-head}
+We brought every screen under a single, well-considered style guide. A shared set of colors, type and components gives a site a consistent voice: users learn the visual language once and can rely on it everywhere, so they spend less effort decoding the page and more on finding what they came for. A style guide also helps the people building the site, since every designer works from the same playbook, decisions don't have to be remade screen by screen, and the site can grow without drifting back into visual clutter.
+:::
+::: {.ss-img}
+![](images/style-guide.png){.style-guide-img fig-alt="Part of the style guide: four brand colors (Primary green, Primary Dark, Spring and Sunflower) with hex codes and usage notes, and a Search parks button shown in its default, hover and disabled states."}
+[**Fig. 15:** An excerpt from our style guide]{.fig-cap}
+:::
+:::
+
+## In Conclusion {#the-conclusion .page-columns .page-full}
+
+::: {.ss-row .conclusion-row}
+::: {.ss-text}
+[Delivering the prototype]{.step-word .sol-head}
+
+At the end of the semester, our team presented the redesign to our professor and our INFO 643 classmates. We introduced the problems we found on the existing site, walked through our key design decisions, shared three key lessons we learned along the way (see Fig. 16 to the right), and closed with questions from the room.
+
+```{=html}
+<div class="deck-links">
+  <a class="deck-link" href="https://drive.google.com/file/d/1J8vU5ISMk4e1LanlEllZpuQcXDST1TEm/view?usp=drive_link" target="_blank" rel="noopener">
+    <span class="dl-kicker">Slide deck</span>
+    <span class="dl-title">Final prototype</span>
+    <span class="dl-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="deck-link" href="https://drive.google.com/file/d/197dHOUbcRC-QN0bvaIUN-5pdtO6AOT0a/view?usp=drive_link" target="_blank" rel="noopener">
+    <span class="dl-kicker">Slide deck</span>
+    <span class="dl-title">Final presentation</span>
+    <span class="dl-arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+```
+
+:::
+::: {.ss-img}
+```{=html}
+<figure class="tiles-fig">
+  <img src="images/surprises-cards.png" alt="Three insight cards from the team's final presentation. 1, with a turn-back arrow icon: Sometimes you need to go backwards to move forwards. Example: we initially changed Facilities to Sports and Recreation, but this confused users, so we changed it back. 2, with a scales icon: You can't have it all; good design entails smart trade-offs. Example: we removed Kids from the navigation bar to free up space, and because it could comfortably live within Things To Do. 3, with a grid icon: Standardization isn't boring; it helps the user! Example: we employed a consistent search mechanism with similar fields across the site to lighten the cognitive overload.">
+  <figcaption class="fig-cap"><strong>Fig. 16:</strong> Key learnings from our redesign process</figcaption>
+</figure>
+```
+:::
+:::
+
+::: {.feedback}
+[Receiving feedback]{.step-word .sol-head}
+
+Professor Frosch's feedback on our final presentation included the following:
+
+```{=html}
+<div class="fb-cards">
+  <figure class="fb-card fb-good">
+    <div class="fb-head">
+      <span class="fb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+      </span>
+      <span class="fb-label">What worked well</span>
+    </div>
+    <blockquote>One of my favorite aspects of your presentation was your discussion of what you learned and what surprised you throughout the semester. I loved the example of changing the &ldquo;Facilities&rdquo; label and then ultimately returning to it after listening to users. This demonstrates an incredibly important lesson in UX: just because we think something needs to change doesn&rsquo;t necessarily mean it does! Sometimes good design requires us to challenge our own assumptions, acknowledge tradeoffs, and recognize what is already working.</blockquote>
+  </figure>
+  <figure class="fb-card fb-grow">
+    <div class="fb-head">
+      <span class="fb-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg>
+      </span>
+      <span class="fb-label">What could be improved</span>
+    </div>
+    <blockquote>I would have loved to see a little more research evidence supporting some of your design decisions, along with more explicit annotations highlighting the problems with the original website. Additionally, remember to briefly explain UX terminology when it is first introduced. John from marketing may not know what a low-fidelity prototype is!</blockquote>
+  </figure>
+</div>
+```
+:::
+
+::: {.conclusion-end}
+[Final reflections]{.step-word .sol-head}
+
+Looking back, I learned along two dimensions: product and process.
+
+::: {.reflect-cols}
+::: {.reflect-col}
+On the product side, I sharpened the core research skills of interviewing users and testing designs with them. I also learned to work in Figma, to build a cohesive style guide, and to let user feedback shape each new iteration.
+:::
+::: {.reflect-col}
+On the process side, I grew as a collaborator. Our team brought together different skills, personalities and levels of investment, and making that work took real effort. I still have work to do on this front, but I believe I emerged a better listener and a more persuasive advocate.
+:::
+::: {.reflect-col}
+I also learned that design is never really finished. There are always tweaks and refinements that could be made, tested and iterated on. If we had more time, our team would bring the same structural and visual changes to the parts of the site we didn't get to, and then step back for a holistic review of the whole.
+:::
+:::
+:::
+
+```{=html}
+<footer class="case-end">
+  <div class="ce-inner">
+    <p class="ce-title">A Circuitous Walk in the Park</p>
+    <p class="ce-by">Harley Ungar &middot; Pratt Institute, INFO 643 &middot; December 2026</p>
+    <a class="ce-top" href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </div>
+</footer>
+```
